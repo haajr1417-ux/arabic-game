@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مسابقة اليوم العالمي للغة العربية | إعداد المعلمة: هاجر الحربي</title>
+  <style>
+    :root {
+      --sand: #F6EFE2;
+      --sand-dark: #E8D9C0;
+      --brown: #5A3A22;
+      --brown-light: #7D5333;
+      --gold: #C89B3C;
+      --gold-light: #E8C97A;
+      --green: #2F6F4E;
+      --green-light: #E3F1EA;
+      --white: #FFFDF9;
+      --danger: #B4433B;
+      --shadow: 0 12px 30px rgba(90, 58, 34, 0.14);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--sand);
+      background-image:
+        radial-gradient(rgba(200, 155, 60, 0.12) 1.5px, transparent 1.5px),
+        linear-gradient(135deg, rgba(90, 58, 34, 0.04) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(90, 58, 34, 0.04) 25%, transparent 25%);
+      background-size: 28px 28px, 40px 40px, 40px 40px;
+      color: var(--brown);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--white);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--sand-dark);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* زخرفة نجدية علوية */
+    .najdi-border {
+      height: 18px;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          var(--brown),
+          var(--brown) 10px,
+          var(--gold) 10px,
+          var(--gold) 20px,
+          var(--green) 20px,
+          var(--green) 30px
+        );
+    }
+
+    .header {
+      background: linear-gradient(160deg, var(--brown) 0%, #3E2614 100%);
+      color: var(--white);
+      padding: 20px 18px 18px;
+      text-align: center;
+      position: relative;
+    }
+
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 4vw, 1.9rem);
+      color: var(--gold-light);
+      letter-spacing: 0.3px;
+    }
+
+    .header .slogan {
+      margin: 0;
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    .header .teacher-badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(232, 201, 122, 0.16);
+      border: 1px solid rgba(232, 201, 122, 0.45);
+      color: var(--gold-light);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .screen {
+      display: none;
+      padding: 20px 18px 26px;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* شاشة البداية */
+    .welcome-hero {
+      text-align: center;
+      padding: 16px 10px;
+    }
+
+    .welcome-emblem {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--gold-light), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.1rem;
+      color: var(--brown);
+      box-shadow: 0 8px 22px rgba(200, 155, 60, 0.38);
+      border: 4px solid var(--white);
+    }
+
+    .welcome-hero h2 {
+      margin: 8px 0 10px;
+      font-size: clamp(1.3rem, 3.8vw, 1.7rem);
+      color: var(--brown);
+    }
+
+    .welcome-hero p {
+      margin: 0 auto 22px;
+      max-width: 520px;
+      line-height: 1.75;
+      color: #6B4D35;
+      font-size: 1.02rem;
+    }
+
+    .stages-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 560px) {
+      .stages-preview { grid-template-columns: 1fr; }
+    }
+
+    .stage-pill {
+      background: var(--sand);
+      border: 1px solid var(--sand-dark);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green), #23573C);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(47, 111, 78, 0.28);
+    }
+
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #A97E26);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(200, 155, 60, 0.3);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--brown);
+      border: 2px solid var(--sand-dark);
+    }
+
+    .btn-brown {
+      background: var(--brown);
+      color: var(--white);
+    }
+
+    .btn-lg {
+      font-size: 1.18rem;
+      padding: 15px 38px;
+      border-radius: 18px;
+    }
+
+    /* شريط الإحصائيات والتقدم */
+    .hud {
+      background: var(--sand);
+      border-bottom: 1px solid var(--sand-dark);
+      padding: 12px 16px;
+      display: none;
+    }
+
+    .hud.visible { display: block; }
+
+    .hud-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stat-box {
+      background: var(--white);
+      border: 1px solid var(--sand-dark);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-box span.val {
+      color: var(--green);
+      font-size: 1.05rem;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #E2D4BC;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      transition: width 0.4s ease;
+    }
+
+    .stage-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .badge-green { background: var(--green-light); color: var(--green); }
+    .badge-gold { background: #FBF1D6; color: #9C711C; }
+
+    /* شبكة الحروف 10x10 */
+    .grid-card {
+      background: var(--sand);
+      border: 2px solid var(--sand-dark);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin: 12px 0 16px;
+    }
+
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      touch-action: none;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1;
+      background: var(--white);
+      border: 1.5px solid #DECDB2;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1rem, 3.8vw, 1.35rem);
+      font-weight: 800;
+      color: var(--brown);
+      cursor: pointer;
+      transition: background 0.15s, transform 0.12s, color 0.15s;
+    }
+
+    .cell.selected {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      transform: scale(0.95);
+    }
+
+    .cell.found-green {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+    }
+
+    .cell.found-gold {
+      background: var(--gold);
+      border-color: #A97E26;
+      color: var(--white);
+    }
+
+    .cell.hint-pulse {
+      animation: pulseGold 0.9s infinite alternate;
+      border-color: var(--gold);
+      border-width: 2.5px;
+    }
+
+    @keyframes pulseGold {
+      from { background: #FFF8E1; transform: scale(1); }
+      to { background: var(--gold-light); transform: scale(1.06); }
+    }
+
+    .words-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .word-chip {
+      background: var(--white);
+      border: 1.5px solid var(--sand-dark);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: all 0.25s ease;
+    }
+
+    .word-chip.done {
+      background: var(--green-light);
+      border-color: var(--green);
+      color: var(--green);
+      text-decoration: line-through;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 700;
+      min-height: 46px;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--green-light); color: var(--green); border: 1px solid #9ECAB3; }
+    .feedback.err { background: #FCECEB; color: var(--danger); border: 1px solid #E5B2AE; }
+    .feedback.info { background: #FBF1D6; color: #8A6418; border: 1px solid #E8CF8E; }
+
+    /* المرحلتين الثانية والثالثة */
+    .quiz-card {
+      background: var(--sand);
+      border: 2px solid var(--sand-dark);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .quiz-word {
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 800;
+      color: var(--brown);
+      margin: 10px 0 6px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .option-btn {
+      background: var(--white);
+      border: 2px solid var(--sand-dark);
+      border-radius: 14px;
+      padding: 14px 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brown);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: #FFFBF0;
+    }
+
+    .option-btn.correct {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+    }
+
+    .option-btn.wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: var(--white);
+    }
+
+    .spelling-input {
+      width: 100%;
+      max-width: 360px;
+      padding: 13px 16px;
+      font-size: 1.15rem;
+      font-family: inherit;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      outline: none;
+      color: var(--brown);
+      background: var(--white);
+      margin: 12px auto;
+      display: block;
+    }
+
+    /* شاشة الفوز */
+    .result-box {
+      text-align: center;
+      padding: 18px 10px;
+    }
+
+    .result-crown {
+      font-size: 3.6rem;
+      margin-bottom: 6px;
+    }
+
+    .result-title {
+      font-size: 1.6rem;
+      color: var(--brown);
+      margin: 6px 0;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      margin: 10px 0 18px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--brown);
+      font-size: 1.2rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(200, 155, 60, 0.35);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 440px;
+      margin: 0 auto 22px;
+    }
+
+    .summary-item {
+      background: var(--sand);
+      border: 1px solid var(--sand-dark);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .summary-item .num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    canvas#confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    window.addEventListener("error", function(ev) {
+      var banner = document.getElementById("jsErrorBanner");
+      if (!banner) {
+        banner = document.createElement("div");
+        banner.id = "jsErrorBanner";
+        banner.style.cssText = "background:#FCECEB;color:#9E2A22;padding:10px 14px;font-size:13px;font-weight:700;text-align:center;border-bottom:1px solid #E5B2AE;";
+        document.body.insertBefore(banner, document.body.firstChild);
+      }
+      banner.textContent = "تنبيه برمجي: " + (ev.message || "حدث خطأ غير متوقع");
+    });
+  </script>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app">
+    <div class="najdi-border"></div>
+
+    <div class="header">
+      <h1>مسابقة اليوم العالمي للغة العربية</h1>
+      <p class="slogan">لغتي هويتي وفخري</p>
+      <div class="teacher-badge">إعداد المعلمة: هاجر الحربي</div>
+    </div>
+
+    <!-- شريط النقاط والتقدم -->
+    <div class="hud" id="hud">
+      <div class="hud-stats">
+        <div class="stat-box">النقاط: <span class="val" id="scoreEl">0</span></div>
+        <div class="stat-box">الوقت: <span class="val" id="timerEl">00:00</span></div>
+        <div class="stat-box">التقدم: <span class="val" id="progressTextEl">0%</span></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- شاشة البداية -->
+    <section class="screen active" id="screen-start">
+      <div class="welcome-hero">
+        <div class="welcome-emblem">ض</div>
+        <h2>أهلاً بكِ يا فارسة اللغة العربية!</h2>
+        <p>
+          استعدي لخوض رحلة ممتعة في رحاب لغة الضاد عبر ثلاث مراحل تفاعلية شيّقة.
+          اجمعي النقاط، وتألقي في الإجابات، واحصلي على لقبكِ المستحق!
+        </p>
+
+        <div class="stages-preview">
+          <div class="stage-pill">1️⃣ البحث عن الكلمات المخفية</div>
+          <div class="stage-pill">2️⃣ تحدي معاني الكلمات</div>
+          <div class="stage-pill">3️⃣ تحدي الإملاء</div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-lg" id="btnStart" onclick="if(window.startArabicGame)window.startArabicGame();">ابدئي التحدي</button>
+      </div>
+    </section>
+
+    <!-- المرحلة الأولى: البحث عن الكلمات -->
+    <section class="screen" id="screen-stage1">
+      <div class="stage-title-row">
+        <span class="badge badge-green">المرحلة الأولى</span>
+        <span class="badge badge-gold">اكتشفي الكلمات المخفية (<span id="foundCountEl">0</span>/9)</span>
+      </div>
+      <p style="margin:0 0 10px; font-size:0.95rem; text-align:center;">
+        مرّري إصبعكِ أو الفأرة على الحروف المتجاورة (أفقياً أو عمودياً أو قطرياً).
+      </p>
+
+      <div class="grid-card">
+        <div class="word-grid" id="wordGrid"></div>
+      </div>
+
+      <div class="words-list" id="wordsList"></div>
+
+      <div class="actions-row">
+        <button class="btn btn-gold" id="btnHint">💡 تلميح</button>
+        <button class="btn btn-outline" id="btnClearSel">مسح التحديد</button>
+        <button class="btn btn-brown" id="btnResetStage1">إعادة المرحلة</button>
+        <button class="btn btn-primary" id="btnToStage2" style="display:none;">الانتقال للمرحلة الثانية ⬅️</button>
+      </div>
+
+      <div class="feedback" id="feedback1"></div>
+    </section>
+
+    <!-- المرحلة الثانية: معاني الكلمات -->
+    <section class="screen" id="screen-stage2">
+      <div class="stage-title-row">
+        <span class="badge badge-green">المرحلة الثانية</span>
+        <span class="badge badge-gold">تحدي معاني الكلمات (<span id="q2IndexEl">1</span>/5)</span>
+      </div>
+
+      <div class="quiz-card">
+        <div>ما معنى الكلمة التالية؟</div>
+        <div class="quiz-word" id="q2Word">...</div>
+        <div class="options-grid" id="q2Options"></div>
+      </div>
+
+      <div class="feedback" id="feedback2"></div>
+      <div class="actions-row" style="margin-top:12px;">
+        <button class="btn btn-primary" id="btnNextQ2" style="display:none;">السؤال التالي ⬅️</button>
+      </div>
+    </section>
+
+    <!-- المرحلة الثالثة: تحدي الإملاء -->
+    <section class="screen" id="screen-stage3">
+      <div class="stage-title-row">
+        <span class="badge badge-green">المرحلة الثالثة</span>
+        <span class="badge badge-gold">تحدي الإملاء (<span id="q3IndexEl">1</span>/5)</span>
+      </div>
+
+      <div class="quiz-card">
+        <div id="q3Prompt" style="font-size:1.12rem; font-weight:700; line-height:1.8;"></div>
+        <input type="text" id="spellingInput" class="spelling-input" placeholder="اكتبي الإجابة الصحيحة هنا..." autocomplete="off" />
+        <div class="actions-row">
+          <button class="btn btn-primary" id="btnCheckSpelling">تحقق من الإجابة</button>
+          <button class="btn btn-gold" id="btnNextQ3" style="display:none;">التالي ⬅️</button>
+        </div>
+      </div>
+
+      <div class="feedback" id="feedback3"></div>
+    </section>
+
+    <!-- شاشة الفوز والنتائج -->
+    <section class="screen" id="screen-result">
+      <div class="result-box">
+        <div class="result-crown">🏆</div>
+        <h2 class="result-title">ألف مبارك يا بطلة اللغة العربية!</h2>
+        <div class="rank-badge" id="rankBadge">نجمة اللغة العربية</div>
+
+        <div class="summary-grid">
+          <div class="summary-item">
+            <div>مجموع النقاط</div>
+            <div class="num" id="finalScoreEl">0</div>
+          </div>
+          <div class="summary-item">
+            <div>الوقت المستغرق</div>
+            <div class="num" id="finalTimeEl">00:00</div>
+          </div>
+        </div>
+
+        <p style="margin-bottom:20px; color:#6B4D35; font-weight:600;">
+          إعداد المعلمة: هاجر الحربي — لغتي هويتي وفخري
+        </p>
+
+        <div class="actions-row">
+          <button class="btn btn-primary" id="btnPlayAgain">إعادة اللعب</button>
+          <button class="btn btn-gold" id="btnNewCompetition">مسابقة جديدة</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DATA = {
+      hiddenWords: ["كتاب", "العربية", "اللغة", "شعر", "وطن", "قلم", "فصحى", "قصيدة", "ضاد"],
+      meaningQuestions: [
+        { word: "يَراع", options: ["قلم", "سيف", "نجم", "كتاب"], answer: "قلم" },
+        { word: "غَسَق", options: ["ضوء الصباح", "ظلمة الليل", "المطر الخفيف", "النسيم"], answer: "ظلمة الليل" },
+        { word: "سَنا", options: ["برق وضوء ساطع", "صوت عالٍ", "طريق طويل", "شجر كثيف"], answer: "برق وضوء ساطع" },
+        { word: "وِئام", options: ["خلاف وخصام", "محبة وتوافق", "سرعة وخفة", "صمت وهدوء"], answer: "محبة وتوافق" },
+        { word: "نَديّ", options: ["جاف وقاسٍ", "مبتلّ بالندى", "شديد الحرارة", "مظلم"], answer: "مبتلّ بالندى" }
+      ],
+      spellingQuestions: [
+        { prompt: "أكملي الفراغ: اللغة العربية _____ هويتنا وفخرنا.", answer: "مصدر", hint: "كلمة من 4 حروف تبدأ بـ (م)" },
+        { prompt: "صحّحي الكلمة التي بين القوسين: (القرءان) كتاب الله الكريم.", answer: "القرآن", hint: "تُكتب بهمزة ممدودة (آ)" },
+        { prompt: "اكتبي الكلمة الصحيحة: أُحبُّ _____ الكتب المفيدة (قرائة / قراءة).", answer: "قراءة", hint: "الهمزة مفتوحة بعد ألف ساكنة" },
+        { prompt: "صحّحي الكلمة: الطالبة (مبدعه) في الإلقاء.", answer: "مبدعة", hint: "تنتهي بتاء مربوطة" },
+        { prompt: "اكتبي الكلمة الصحيحة: تُعدّ _____ رمزاً للفصاحة (اللغه / اللغة).", answer: "اللغة", hint: "تنتهي بتاء مربوطة" }
+      ]
+    };
+
+    const PRAISE = ["أحسنتِ!", "رائعة!", "مبدعة!", "بطلة اللغة العربية!", "ممتازة يا فارسة الضاد!"];
+    const ENCOURAGE = ["محاولة جيدة، حاولي مرة أخرى!", "لا بأس، قريبة جداً من الإجابة!", "استمري، أنتِ قادرة على النجاح!"];
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      return audioCtx;
+    }
+    function playTone(freq, duration = 0.14, type = "sine") {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+    function sfxSuccess() { playTone(523, 0.12); setTimeout(() => playTone(659, 0.14), 100); setTimeout(() => playTone(784, 0.2), 200); }
+    function sfxError() { playTone(220, 0.18, "triangle"); }
+    function sfxClick() { playTone(440, 0.06); }
+
+    const GRID_SIZE = 10;
+    const ARABIC_LETTERS = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
+
+    let state = {
+      score: 0,
+      seconds: 0,
+      stage: "start",
+      foundWords: [],
+      q2Index: 0,
+      q3Index: 0
+    };
+
+    let timerInterval = null;
+    let gridData = [];
+    let wordPositions = {};
+    let isSelecting = false;
+    let selectedCells = [];
+    let hintTimeout = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        state.seconds++;
+        $("timerEl").textContent = formatTime(state.seconds);
+      }, 1000);
+    }
+
+    function updateHUD() {
+      $("scoreEl").textContent = state.score;
+      $("timerEl").textContent = formatTime(state.seconds);
+      const totalTasks = DATA.hiddenWords.length + DATA.meaningQuestions.length + DATA.spellingQuestions.length;
+      const doneTasks = state.foundWords.length + state.q2Index + state.q3Index;
+      const pct = Math.min(100, Math.round((doneTasks / totalTasks) * 100));
+      $("progressBar").style.width = pct + "%";
+      $("progressTextEl").textContent = pct + "%";
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      $(id).classList.add("active");
+      $("hud").classList.toggle("visible", id !== "screen-start" && id !== "screen-result");
+      updateHUD();
+    }
+
+    function showFeedback(elId, text, type = "ok") {
+      const el = $(elId);
+      el.textContent = text;
+      el.className = `feedback show ${type}`;
+    }
+
+    function randomFrom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    const DIRECTIONS = [
+      [0, 1], [0, -1], [1, 0], [-1, 0],
+      [1, 1], [-1, -1], [1, -1], [-1, 1]
+    ];
+
+    function buildWordGrid() {
+      const sortedWords = [...DATA.hiddenWords].sort((a, b) => b.length - a.length);
+      for (let attempt = 0; attempt < 200; attempt++) {
+        const g = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(""));
+        const posMap = {};
+        let allPlaced = true;
+
+        for (const word of sortedWords) {
+          let placed = false;
+          for (let tries = 0; tries < 250; tries++) {
+            const [dr, dc] = randomFrom(DIRECTIONS);
+            const r0 = Math.floor(Math.random() * GRID_SIZE);
+            const c0 = Math.floor(Math.random() * GRID_SIZE);
+            const rEnd = r0 + dr * (word.length - 1);
+            const cEnd = c0 + dc * (word.length - 1);
+            if (rEnd < 0 || rEnd >= GRID_SIZE || cEnd < 0 || cEnd >= GRID_SIZE) continue;
+
+            let canPlace = true;
+            const coords = [];
+            for (let i = 0; i < word.length; i++) {
+              const r = r0 + dr * i;
+              const c = c0 + dc * i;
+              if (g[r][c] !== "" && g[r][c] !== word[i]) {
+                canPlace = false;
+                break;
+              }
+              coords.push([r, c]);
+            }
+            if (canPlace) {
+              coords.forEach(([r, c], i) => g[r][c] = word[i]);
+              posMap[word] = coords;
+              placed = true;
+              break;
+            }
+          }
+          if (!placed) { allPlaced = false; break; }
+        }
+
+        if (allPlaced) {
+          for (let r = 0; r < GRID_SIZE; r++) {
+            for (let c = 0; c < GRID_SIZE; c++) {
+              if (!g[r][c]) g[r][c] = ARABIC_LETTERS[Math.floor(Math.random() * ARABIC_LETTERS.length)];
+            }
+          }
+          gridData = g;
+          wordPositions = posMap;
+          return;
+        }
+      }
+      gridData = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill("م"));
+      wordPositions = {};
+      sortedWords.forEach((w, idx) => {
+        const coords = [];
+        for (let i = 0; i < w.length; i++) {
+          gridData[idx][i] = w[i];
+          coords.push([idx, i]);
+        }
+        wordPositions[w] = coords;
+      });
+    }
+
+    function renderWordGrid() {
+      const container = $("wordGrid");
+      container.innerHTML = "";
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          const cell = document.createElement("div");
+          cell.className = "cell";
+          cell.textContent = gridData[r][c];
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+          container.appendChild(cell);
+        }
+      }
+
+      const list = $("wordsList");
+      list.innerHTML = "";
+      DATA.hiddenWords.forEach(w => {
+        const chip = document.createElement("div");
+        chip.className = "word-chip" + (state.foundWords.includes(w) ? " done" : "");
+        chip.id = `chip-${w}`;
+        chip.textContent = w;
+        list.appendChild(chip);
+      });
+
+      $("foundCountEl").textContent = state.foundWords.length;
+      $("btnToStage2").style.display = state.foundWords.length === DATA.hiddenWords.length ? "inline-block" : "none";
+      bindGridPointerEvents();
+    }
+
+    function getCellEl(r, c) {
+      return document.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
+    }
+
+    function clearSelection() {
+      selectedCells.forEach(({ r, c }) => {
+        const el = getCellEl(r, c);
+        if (el) el.classList.remove("selected");
+      });
+      selectedCells = [];
+    }
+
+    function handleSelectStart(e) {
+      const target = e.target.closest(".cell");
+      if (!target) return;
+      isSelecting = true;
+      clearSelection();
+      addCellToSelection(target);
+    }
+
+    function handleSelectMove(e) {
+      if (!isSelecting) return;
+      const point = e.touches ? e.touches[0] : e;
+      const target = document.elementFromPoint(point.clientX, point.clientY);
+      if (target && target.classList.contains("cell")) {
+        addCellToSelection(target);
+      }
+    }
+
+    function handleSelectEnd() {
+      if (!isSelecting) return;
+      isSelecting = false;
+      checkSelectedWord();
+    }
+
+    function addCellToSelection(cellEl) {
+      const r = parseInt(cellEl.dataset.r, 10);
+      const c = parseInt(cellEl.dataset.c, 10);
+      if (selectedCells.some(p => p.r === r && p.c === c)) return;
+      selectedCells.push({ r, c, ch: cellEl.textContent });
+      cellEl.classList.add("selected");
+      sfxClick();
+    }
+
+    function checkSelectedWord() {
+      if (selectedCells.length < 2) { clearSelection(); return; }
+      const forward = selectedCells.map(p => p.ch).join("");
+      const backward = [...selectedCells].reverse().map(p => p.ch).join("");
+      const matched = DATA.hiddenWords.find(w =>
+        !state.foundWords.includes(w) && (w === forward || w === backward)
+      );
+
+      if (matched) {
+        state.foundWords.push(matched);
+        state.score += 10;
+        const colorClass = state.foundWords.length % 2 === 0 ? "found-gold" : "found-green";
+        selectedCells.forEach(({ r, c }) => {
+          const el = getCellEl(r, c);
+          el.classList.remove("selected", "hint-pulse");
+          el.classList.add(colorClass);
+        });
+        selectedCells = [];
+        const chipEl = document.getElementById(`chip-${matched}`);
+        if (chipEl) chipEl.classList.add("done");
+        $("foundCountEl").textContent = state.foundWords.length;
+        sfxSuccess();
+        showFeedback("feedback1", `${randomFrom(PRAISE)} اكتشفتِ كلمة «${matched}» (+10 نقاط)`, "ok");
+        updateHUD();
+
+        if (state.foundWords.length === DATA.hiddenWords.length) {
+          $("btnToStage2").style.display = "inline-block";
+          showFeedback("feedback1", "مبارك! اكتشفتِ جميع الكلمات المخفية. اضغطي للانتقال للمرحلة الثانية!", "info");
+        }
+      } else {
+        sfxError();
+        showFeedback("feedback1", randomFrom(ENCOURAGE), "err");
+        setTimeout(clearSelection, 260);
+      }
+    }
+
+    function bindGridPointerEvents() {
+      const grid = $("wordGrid");
+      grid.onmousedown = handleSelectStart;
+      window.onmousemove = handleSelectMove;
+      window.onmouseup = handleSelectEnd;
+      grid.ontouchstart = (e) => { e.preventDefault(); handleSelectStart(e); };
+      grid.ontouchmove = (e) => { e.preventDefault(); handleSelectMove(e); };
+      window.ontouchend = handleSelectEnd;
+    }
+
+    function giveHint() {
+      const remaining = DATA.hiddenWords.filter(w => !state.foundWords.includes(w));
+      if (!remaining.length) return;
+      const targetWord = remaining[0];
+      const firstCoord = wordPositions[targetWord]?.[0];
+      if (!firstCoord) return;
+      document.querySelectorAll(".hint-pulse").forEach(el => el.classList.remove("hint-pulse"));
+      const el = getCellEl(firstCoord[0], firstCoord[1]);
+      if (el) {
+        el.classList.add("hint-pulse");
+        clearTimeout(hintTimeout);
+        hintTimeout = setTimeout(() => el.classList.remove("hint-pulse"), 4000);
+        showFeedback("feedback1", `تلميح: الحرف الأول من كلمة «${targetWord}» يضيء باللون الذهبي!`, "info");
+      }
+    }
+
+    function renderQ2() {
+      const q = DATA.meaningQuestions[state.q2Index];
+      $("q2IndexEl").textContent = state.q2Index + 1;
+      $("q2Word").textContent = q.word;
+      $("feedback2").className = "feedback";
+      $("btnNextQ2").style.display = "none";
+      const opts = $("q2Options");
+      opts.innerHTML = "";
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.onclick = () => selectQ2Answer(btn, opt, q.answer);
+        opts.appendChild(btn);
+      });
+    }
+
+    function selectQ2Answer(btn, chosen, correct) {
+      document.querySelectorAll("#q2Options .option-btn").forEach(b => b.disabled = true);
+      if (chosen === correct) {
+        btn.classList.add("correct");
+        state.score += 10;
+        sfxSuccess();
+        showFeedback("feedback2", `${randomFrom(PRAISE)} إجابة صحيحة (+10 نقاط)`, "ok");
+      } else {
+        btn.classList.add("wrong");
+        document.querySelectorAll("#q2Options .option-btn").forEach(b => {
+          if (b.textContent === correct) b.classList.add("correct");
+        });
+        sfxError();
+        showFeedback("feedback2", `الإجابة الصحيحة هي: «${correct}». ${randomFrom(ENCOURAGE)}`, "err");
+      }
+      state.q2Index++;
+      updateHUD();
+      $("btnNextQ2").style.display = "inline-block";
+      $("btnNextQ2").textContent = state.q2Index < DATA.meaningQuestions.length ? "السؤال التالي ⬅️" : "الانتقال لتحدي الإملاء ⬅️";
+    }
+
+    function renderQ3() {
+      const q = DATA.spellingQuestions[state.q3Index];
+      $("q3IndexEl").textContent = state.q3Index + 1;
+      $("q3Prompt").textContent = q.prompt;
+      $("spellingInput").value = "";
+      $("spellingInput").disabled = false;
+      $("btnCheckSpelling").style.display = "inline-block";
+      $("btnNextQ3").style.display = "none";
+      $("feedback3").className = "feedback";
+    }
+
+    function normalizeArabic(str) {
+      return str.trim().replace(/[ً-ٟ]/g, "").replace(/\s+/g, " ");
+    }
+
+    function checkSpelling() {
+      const q = DATA.spellingQuestions[state.q3Index];
+      const userVal = normalizeArabic($("spellingInput").value);
+      if (!userVal) {
+        showFeedback("feedback3", "الرجاء كتابة الإجابة أولاً.", "info");
+        return;
+      }
+      $("spellingInput").disabled = true;
+      $("btnCheckSpelling").style.display = "none";
+
+      if (userVal === normalizeArabic(q.answer)) {
+        state.score += 10;
+        sfxSuccess();
+        showFeedback("feedback3", `${randomFrom(PRAISE)} كتابتكِ صحيحة (+10 نقاط)`, "ok");
+      } else {
+        sfxError();
+        showFeedback("feedback3", `الصواب هو: «${q.answer}» (${q.hint}). ${randomFrom(ENCOURAGE)}`, "err");
+      }
+      state.q3Index++;
+      updateHUD();
+      $("btnNextQ3").style.display = "inline-block";
+      $("btnNextQ3").textContent = state.q3Index < DATA.spellingQuestions.length ? "التالي ⬅️" : "عرض النتيجة النهائية 🏆";
+    }
+
+    function showResults() {
+      clearInterval(timerInterval);
+      $("finalScoreEl").textContent = `${state.score} نقطة`;
+      $("finalTimeEl").textContent = formatTime(state.seconds);
+
+      let rank = "مبدعة الحروف";
+      if (state.score >= 160) rank = "سفيرة اللغة العربية";
+      else if (state.score >= 130) rank = "فارسة الضاد";
+      else if (state.score >= 100) rank = "نجمة اللغة العربية";
+      $("rankBadge").textContent = rank;
+
+      showScreen("screen-result");
+      sfxSuccess();
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const canvas = $("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#C89B3C", "#2F6F4E", "#E8C97A", "#5A3A22", "#FFFDF9"];
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 8 + Math.random() * 8,
+        h: 5 + Math.random() * 6,
+        c: randomFrom(colors),
+        s: 2 + Math.random() * 3.5,
+        r: Math.random() * 360
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.s;
+          p.r += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.r * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 220) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    window.startArabicGame = function() { try { sfxClick(); } catch (_) {} resetAllGame(); };
+    function resetAllGame() {
+      state = { score: 0, seconds: 0, stage: "stage1", foundWords: [], q2Index: 0, q3Index: 0 };
+      buildWordGrid();
+      renderWordGrid();
+      const fb = $("feedback1");
+      if (fb) fb.className = "feedback";
+      startTimer();
+      showScreen("screen-stage1");
+    }
+
+    function bindAllEvents() {
+      const startBtn = $("btnStart");
+      if (startBtn) {
+        startBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          try { sfxClick(); } catch (_) {}
+          resetAllGame();
+        });
+      }
+      if ($("btnClearSel")) $("btnClearSel").onclick = () => { sfxClick(); clearSelection(); };
+      if ($("btnHint")) $("btnHint").onclick = () => { sfxClick(); giveHint(); };
+      if ($("btnResetStage1")) {
+        $("btnResetStage1").onclick = () => {
+          sfxClick();
+          state.foundWords = [];
+          buildWordGrid();
+          renderWordGrid();
+          showFeedback("feedback1", "تم توزيع حروف جديدة بنجاح!", "info");
+          updateHUD();
+        };
+      }
+      if ($("btnToStage2")) $("btnToStage2").onclick = () => { sfxClick(); renderQ2(); showScreen("screen-stage2"); };
+      if ($("btnNextQ2")) {
+        $("btnNextQ2").onclick = () => {
+          sfxClick();
+          if (state.q2Index < DATA.meaningQuestions.length) renderQ2();
+          else { renderQ3(); showScreen("screen-stage3"); }
+        };
+      }
+      if ($("btnCheckSpelling")) $("btnCheckSpelling").onclick = checkSpelling;
+      if ($("btnNextQ3")) {
+        $("btnNextQ3").onclick = () => {
+          sfxClick();
+          if (state.q3Index < DATA.spellingQuestions.length) renderQ3();
+          else showResults();
+        };
+      }
+      if ($("btnPlayAgain")) $("btnPlayAgain").onclick = resetAllGame;
+      if ($("btnNewCompetition")) $("btnNewCompetition").onclick = resetAllGame;
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bindAllEvents);
+    } else {
+      bindAllEvents();
+    }
+  </script>
+</body>
+</html>
